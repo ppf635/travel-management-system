@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+*.egg
+
+# Django
+*.sqlite3
+media/
+staticfiles/
+
+# Virtualenv
+venv/
+.venv/
+env/
+
+# IDE
+/.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / Vue
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Logs
+logs/
+*.log
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Claude Code
+.claude/
+
+# impeccable
+.impeccable/

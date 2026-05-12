@@ -1,0 +1,438 @@
+/* ═══════════════════════════════════════════════════════════════
+   Admin Shell: Element Plus Theme Overrides
+   Mapped from DESIGN.md — Terracotta & Sand Palette
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Primary: Terracotta ── */
+  --el-color-primary: oklch(55% 0.15 28);
+  --el-color-primary-light-3: oklch(70% 0.10 28);
+  --el-color-primary-light-5: oklch(80% 0.06 28);
+  --el-color-primary-light-7: oklch(88% 0.04 28);
+  --el-color-primary-light-8: oklch(90% 0.03 28);
+  --el-color-primary-light-9: oklch(93% 0.025 28);
+  --el-color-primary-dark-2: oklch(48% 0.17 28);
+
+  /* ── Semantic: Greenery ── */
+  --el-color-success: oklch(55% 0.13 150);
+  --el-color-success-light-3: oklch(70% 0.09 150);
+  --el-color-success-light-5: oklch(80% 0.06 150);
+  --el-color-success-light-7: oklch(88% 0.04 150);
+  --el-color-success-light-9: oklch(93% 0.03 150);
+  --el-color-success-dark-2: oklch(48% 0.13 150);
+
+  /* ── Semantic: Amber ── */
+  --el-color-warning: oklch(65% 0.13 75);
+  --el-color-warning-light-3: oklch(75% 0.10 75);
+  --el-color-warning-light-5: oklch(82% 0.07 75);
+  --el-color-warning-light-7: oklch(90% 0.05 75);
+  --el-color-warning-light-9: oklch(94% 0.04 75);
+  --el-color-warning-dark-2: oklch(55% 0.14 75);
+
+  /* ── Semantic: Cinnabar ── */
+  --el-color-danger: oklch(55% 0.16 20);
+  --el-color-danger-light-3: oklch(70% 0.11 20);
+  --el-color-danger-light-5: oklch(80% 0.07 20);
+  --el-color-danger-light-7: oklch(88% 0.04 20);
+  --el-color-danger-light-9: oklch(93% 0.03 20);
+  --el-color-danger-dark-2: oklch(48% 0.17 20);
+
+  /* ── Semantic: Info (warm-toned muted) ── */
+  --el-color-info: oklch(55% 0.04 85);
+  --el-color-info-light-3: oklch(70% 0.03 85);
+  --el-color-info-light-5: oklch(80% 0.02 85);
+  --el-color-info-light-7: oklch(88% 0.015 85);
+  --el-color-info-light-9: oklch(93% 0.01 85);
+  --el-color-info-dark-2: oklch(48% 0.05 85);
+
+  /* ── Backgrounds: Warm Sand ── */
+  --el-bg-color: oklch(97% 0.005 85);
+  --el-bg-color-overlay: oklch(99.5% 0.002 85);
+  --el-bg-color-page: oklch(97% 0.005 85);
+
+  /* ── Text: Ink / Stone / Dust ── */
+  --el-text-color-primary: oklch(22% 0.005 85);
+  --el-text-color-regular: oklch(22% 0.005 85);
+  --el-text-color-secondary: oklch(50% 0.008 85);
+  --el-text-color-placeholder: oklch(65% 0.006 85);
+  --el-text-color-disabled: oklch(75% 0.005 85);
+
+  /* ── Borders: Linen ── */
+  --el-border-color: oklch(88% 0.01 85);
+  --el-border-color-light: oklch(93% 0.008 85);
+  --el-border-color-lighter: oklch(95% 0.006 85);
+  --el-border-color-extra-light: oklch(97% 0.004 85);
+  --el-border-color-dark: oklch(80% 0.015 85);
+
+  /* ── Fills ── */
+  --el-fill-color: oklch(93% 0.008 85);
+  --el-fill-color-light: oklch(97% 0.005 85);
+  --el-fill-color-lighter: oklch(98% 0.003 85);
+  --el-fill-color-blank: oklch(99.5% 0.002 85);
+
+  /* ── Typography ── */
+  --el-font-size-base: 15px;
+  --el-font-size-small: 13px;
+  --el-font-size-extra-small: 12px;
+  --el-font-size-large: 17px;
+  --el-font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --el-font-weight-primary: 500;
+
+  /* ── Border Radius ── */
+  --el-border-radius-base: 4px;
+  --el-border-radius-small: 4px;
+  --el-border-radius-round: 8px;
+
+  /* ── Disabled ── */
+  --el-disabled-bg-color: oklch(95% 0.006 85);
+  --el-disabled-text-color: oklch(75% 0.005 85);
+  --el-disabled-border-color: oklch(93% 0.008 85);
+
+  /* ── Overlay / Mask ── */
+  --el-overlay-color: oklch(10% 0.003 85 / 50%);
+  --el-overlay-color-light: oklch(10% 0.003 85 / 30%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Table: Paper-like, 44px rows, warm rhythm, hover lift
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-table {
+  --el-table-border-color: oklch(89% 0.008 85);
+  --el-table-header-bg-color: oklch(99.5% 0.002 85);
+  --el-table-row-hover-bg-color: oklch(93% 0.025 28);
+  --el-table-current-row-bg-color: oklch(93% 0.025 28);
+  --el-table-text-color: oklch(22% 0.005 85);
+  --el-table-header-text-color: oklch(22% 0.005 85);
+
+  font-size: 15px;
+}
+
+/* Row height: 44px. EP default is ~65px. */
+.el-table .el-table__cell {
+  height: auto !important;
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+.el-table .cell {
+  line-height: 1.4;
+}
+
+/* ── Header: label typography ── */
+.el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: oklch(22% 0.005 85);
+  background-color: oklch(97% 0.005 85);
+  border-bottom: 2px solid oklch(85% 0.012 85) !important;
+}
+
+/* ── Data tables (.data-table): clean column dividers without EP's heavy border attr ── */
+.data-table .el-table__cell {
+  border-right: 1px solid oklch(92% 0.007 85);
+}
+.data-table .el-table__cell:last-child {
+  border-right: none;
+}
+.data-table .el-table__body td.el-table__cell {
+  border-bottom: 1px solid oklch(93% 0.006 85);
+}
+.data-table .el-table__body tr:last-child td.el-table__cell {
+  border-bottom: none;
+}
+/* Outer frame */
+.data-table .el-table__header-wrapper {
+  border: 1px solid oklch(89% 0.008 85);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+}
+.data-table .el-table__body-wrapper {
+  border: 1px solid oklch(89% 0.008 85);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+}
+
+/* ── Alternating rows: barely-there warmth ── */
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background-color: oklch(97.5% 0.004 85);
+}
+.el-table__body tr td.el-table__cell {
+  background-color: oklch(99.5% 0.002 85);
+  transition: background-color 0.15s ease, box-shadow 0.2s cubic-bezier(0.25, 1, 0.5, 1), transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ── Hover lift: the row floats up ── */
+.el-table__body tr:hover td.el-table__cell {
+  background-color: oklch(96% 0.018 28) !important;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.07), 0 1px 4px rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+
+/* First/last cells get rounded corners during lift */
+.el-table__body tr:hover td:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.el-table__body tr:hover td:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+/* ── Row entrance animation ── */
+.el-table__body tr {
+  animation: tableRowIn 0.35s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+@keyframes tableRowIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.el-table__body tr:nth-child(1)  { animation-delay: 0.04s; }
+.el-table__body tr:nth-child(2)  { animation-delay: 0.07s; }
+.el-table__body tr:nth-child(3)  { animation-delay: 0.10s; }
+.el-table__body tr:nth-child(4)  { animation-delay: 0.13s; }
+.el-table__body tr:nth-child(5)  { animation-delay: 0.16s; }
+.el-table__body tr:nth-child(6)  { animation-delay: 0.19s; }
+.el-table__body tr:nth-child(7)  { animation-delay: 0.22s; }
+.el-table__body tr:nth-child(8)  { animation-delay: 0.25s; }
+.el-table__body tr:nth-child(9)  { animation-delay: 0.28s; }
+.el-table__body tr:nth-child(10) { animation-delay: 0.31s; }
+
+/* Row hover: Terracotta Mist */
+.el-table__body tr:hover > td.el-table__cell {
+  background-color: oklch(93% 0.025 28) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Menu / Sidebar: Warm Sand
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-menu {
+  --el-menu-bg-color: oklch(97% 0.005 85);
+  --el-menu-text-color: oklch(22% 0.005 85);
+  --el-menu-active-color: oklch(55% 0.15 28);
+  --el-menu-hover-bg-color: oklch(93% 0.025 28);
+  --el-menu-border-color: oklch(88% 0.01 85);
+
+  border-right-color: oklch(88% 0.01 85);
+}
+
+.el-menu-item {
+  font-size: 15px;
+}
+
+.el-menu-item.is-active {
+  color: oklch(55% 0.15 28);
+  background-color: oklch(93% 0.025 28);
+  font-weight: 600;
+}
+
+.el-menu-item:hover {
+  background-color: oklch(93% 0.025 28);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Tags: Light variant — tinted bg, colored text
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-tag {
+  --el-tag-font-size: 13px;
+  font-weight: 500;
+}
+
+.el-tag--small {
+  padding: 2px 10px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Cards: Paper White surface, soft shadow
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-card {
+  --el-card-bg-color: oklch(99.5% 0.002 85);
+  --el-card-border-color: oklch(88% 0.01 85);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Dialogs: Paper White, soft shadow
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-dialog {
+  --el-dialog-bg-color: oklch(99.5% 0.002 85);
+  border-radius: 8px;
+}
+
+.el-overlay {
+  background-color: oklch(10% 0.003 85 / 40%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Inputs / Selects / Date Pickers
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-input__wrapper {
+  --el-input-bg-color: oklch(99.5% 0.002 85);
+  --el-input-border-color: oklch(88% 0.01 85);
+  --el-input-hover-border-color: oklch(55% 0.15 28);
+  --el-input-focus-border-color: oklch(55% 0.15 28);
+
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px oklch(55% 0.15 28) inset;
+}
+
+.el-input.is-focus .el-input__wrapper {
+  box-shadow: 0 0 0 1px oklch(55% 0.15 28) inset, 0 0 0 2px oklch(55% 0.15 28 / 30%);
+}
+
+.el-select .el-input.is-focus .el-input__wrapper {
+  box-shadow: 0 0 0 1px oklch(55% 0.15 28) inset, 0 0 0 2px oklch(55% 0.15 28 / 30%);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Pagination
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-pagination {
+  --el-pagination-button-bg-color: oklch(99.5% 0.002 85);
+  --el-pagination-hover-color: oklch(55% 0.15 28);
+
+  font-size: 14px;
+}
+
+.el-pagination .el-select .el-input__wrapper {
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Buttons: Terracotta accent, warm states
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-button {
+  --el-button-font-weight: 500;
+  font-size: 15px;
+  border-radius: 4px;
+}
+
+.el-button--primary {
+  --el-button-bg-color: oklch(55% 0.15 28);
+  --el-button-border-color: oklch(55% 0.15 28);
+  --el-button-hover-bg-color: oklch(48% 0.17 28);
+  --el-button-hover-border-color: oklch(48% 0.17 28);
+  --el-button-active-bg-color: oklch(42% 0.18 28);
+  --el-button-active-border-color: oklch(42% 0.18 28);
+}
+
+.el-button--small {
+  font-size: 13px;
+  padding: 6px 12px;
+}
+
+.el-button--default {
+  --el-button-bg-color: oklch(99.5% 0.002 85);
+  --el-button-border-color: oklch(88% 0.01 85);
+  --el-button-text-color: oklch(22% 0.005 85);
+  --el-button-hover-bg-color: oklch(93% 0.025 28);
+  --el-button-hover-border-color: oklch(55% 0.15 28);
+  --el-button-hover-text-color: oklch(55% 0.15 28);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Form Items
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-form-item__label {
+  --el-form-label-font-size: 15px;
+  color: oklch(22% 0.005 85);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Empty State
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-empty__description p {
+  color: oklch(50% 0.008 85);
+  font-size: 15px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Message Box (confirm dialogs)
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-message-box {
+  --el-messagebox-width: 420px;
+  border-radius: 8px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Descriptions (used in Cancellations page for detail cards)
+   ═══════════════════════════════════════════════════════════════ */
+
+.el-descriptions {
+  --el-descriptions-table-border: 1px solid oklch(88% 0.01 85);
+}
+
+.el-descriptions__label {
+  font-weight: 500;
+  font-size: 13px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Admin Page Shared Layout
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Page header: title + primary action */
+.admin-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.admin-page-header h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: oklch(22% 0.005 85);
+}
+
+/* Filter bar: warm white card, soft shadow */
+.admin-filter-card {
+  background: oklch(99.5% 0.002 85);
+  border-radius: 8px;
+  padding: 16px 20px 4px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid oklch(88% 0.01 85);
+}
+
+/* Table surface: warm white card, soft shadow */
+.admin-table-card {
+  background: oklch(99.5% 0.002 85);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid oklch(88% 0.01 85);
+}
+
+.admin-table-card .el-table {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Empty state wrapper */
+.admin-empty-state {
+  text-align: center;
+  padding: 64px 24px;
+  color: oklch(50% 0.008 85);
+}
+
+.admin-empty-state p {
+  font-size: 15px;
+  margin: 0 0 16px;
+}

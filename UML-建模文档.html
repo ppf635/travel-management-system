@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅游业务管理系统 — UML 建模文档</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #fff;
+    --text: #2c2418;
+    --muted: #7a7265;
+    --accent: #c46244;
+    --border: #e8e3db;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 40px 20px;
+  }
+  .container { max-width: 1300px; margin: 0 auto; }
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+  .subtitle { text-align: center; color: var(--muted); margin-bottom: 48px; }
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 48px 0 8px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+  }
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 32px 0 12px;
+    color: #5a4030;
+  }
+  .diagram-card {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 16px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid var(--border);
+    overflow: auto;
+    position: relative;
+  }
+  .mermaid {
+    display: flex;
+    justify-content: center;
+    min-height: 200px;
+  }
+  .mermaid svg {
+    max-width: 100%;
+    height: auto;
+    transition: transform 0.2s ease;
+    cursor: zoom-in;
+  }
+  /* Zoom controls */
+  .zoom-bar {
+    position: sticky;
+    top: 8px;
+    right: 8px;
+    float: right;
+    z-index: 10;
+    display: flex;
+    gap: 4px;
+    margin-bottom: -40px;
+  }
+  .zoom-bar button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .zoom-bar button:hover {
+    background: #f5f2ed;
+    border-color: var(--accent);
+  }
+  .diagram-card.fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--surface);
+    border-radius: 0;
+    margin: 0;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .diagram-card.fullscreen .mermaid svg {
+    max-width: 95vw;
+    max-height: 90vh;
+  }
+  .diagram-card.fullscreen .zoom-bar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    float: none;
+    margin: 0;
+  }
+  /* Exit fullscreen button */
+  .fs-exit {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 10000;
+    background: var(--text);
+    color: var(--surface);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .diagram-card.fullscreen .fs-exit { display: block; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    text-align: left;
+  }
+  th {
+    background: #f5f2ed;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  tr:nth-child(even) { background: #faf8f5; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  p { margin: 8px 0; }
+
+  .toc { margin: 24px 0 0; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .diagram-card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>旅游业务管理系统</h1>
+<p class="subtitle">UML 建模文档 · 2026-05</p>
+
+<div class="toc">
+  <strong>目录：</strong>
+  <a href="#s1">1. 用例建模</a> ·
+  <a href="#s2">2. 类图建模</a> ·
+  <a href="#s3">3. 状态图建模</a> ·
+  <a href="#s4">4. 顺序图建模</a> ·
+  <a href="#s5">5. 活动图建模</a> ·
+  <a href="#s6">6. 部署架构</a> ·
+  <a href="#s7">7. 数据字典</a> ·
+  <a href="#s8">8. 业务规则</a>
+</div>
+
+<!-- ════════════════ 1. USE CASE ════════════════ -->
+<h2 id="s1">1. 用例建模</h2>
+<h3>1.1 系统用例图</h3>
+
+<div class="diagram-card">
+<pre class="mermaid">
+graph TB
+    subgraph 旅游业务管理系统
+        UC1[浏览旅游团]
+        UC2[查看旅游团详情]
+        UC3[在线提交申请]
+        UC4[查询我的申请]
+        UC5[录入参加者信息]
+        UC6[新建申请]
+        UC7[查询/筛选申请]
+        UC8[查看申请详情]
+        UC9[支付订金]
+        UC10[办理取消]
+        UC11[查看旅游团]
+        UC12[新建旅游团]
+        UC13[管理路线]
+        UC14[公开价格]
+        UC15[查看价格历史]
+        UC16[管理旅游团]
+        UC17[取消旅游团]
+        UC18[生成交款单]
+        UC19[打印交款单]
+        UC20[记录余额到账]
+        UC21[生成财务导出]
+        UC22[查看财务数据]
+        UC23[登录系统]
+        UC24[退出登录]
+    end
+
+    Tourist[👤 游客]
+    Receptionist[👤 前台接待]
+    RouteManager[👤 路线管理]
+    Collector[👤 催款员工]
+    Accountant[👤 会计]
+
+    Tourist --> UC1
+    Tourist --> UC2
+    Tourist --> UC3
+    Tourist --> UC4
+    Tourist --> UC5
+
+    Receptionist --> UC6
+    Receptionist --> UC7
+    Receptionist --> UC8
+    Receptionist --> UC9
+    Receptionist --> UC10
+    Receptionist --> UC11
+    Receptionist --> UC12
+    Receptionist --> UC23
+    Receptionist --> UC24
+
+    RouteManager --> UC13
+    RouteManager --> UC14
+    RouteManager --> UC15
+    RouteManager --> UC16
+    RouteManager --> UC17
+    RouteManager --> UC11
+    RouteManager --> UC23
+    RouteManager --> UC24
+
+    Collector --> UC18
+    Collector --> UC19
+    Collector --> UC20
+    Collector --> UC23
+    Collector --> UC24
+
+    Accountant --> UC21
+    Accountant --> UC22
+    Accountant --> UC23
+    Accountant --> UC24
+
+    UC3 -.->|include| UC5
+    UC10 -.->|extend| UC8
+    UC12 -.->|include| UC13
+    UC16 -.->|include| UC13
+    UC18 -.->|include| UC7
+</pre>
+</div>
+
+<h3>1.2 用例详细描述</h3>
+
+<table>
+<tr><th>用例</th><th>角色</th><th>前置条件</th><th>后置条件</th></tr>
+<tr><td>浏览旅游团</td><td>游客</td><td>无</td><td>展示开放报名的旅游团列表</td></tr>
+<tr><td>在线提交申请</td><td>游客</td><td>旅游团开放报名，未超截止日期，有名额</td><td>创建申请，状态为"待录入参加者"</td></tr>
+<tr><td>录入参加者信息</td><td>游客</td><td>申请存在且状态为"待录入"</td><td>参加者记录已创建</td></tr>
+<tr><td>新建申请</td><td>前台接待</td><td>已登录，有接待权限</td><td>同上，created_by 指向员工</td></tr>
+<tr><td>支付订金</td><td>前台接待</td><td>申请存在，订金未付</td><td>订金已付，记录支付时间</td></tr>
+<tr><td>办理取消</td><td>前台接待</td><td>申请存在，未被取消</td><td>生成取消记录和退款信息</td></tr>
+<tr><td>管理路线</td><td>路线管理</td><td>已登录，有路线管理权限</td><td>路线信息已更新</td></tr>
+<tr><td>公开价格</td><td>路线管理</td><td>路线价格未公开</td><td>价格公开，生成价格历史记录</td></tr>
+<tr><td>生成交款单</td><td>催款员工</td><td>前日有已完成申请</td><td>生成交款单，计算余额和支付期限</td></tr>
+<tr><td>记录余额到账</td><td>催款员工</td><td>交款单存在，未支付</td><td>标记已支付</td></tr>
+<tr><td>生成财务导出</td><td>会计</td><td>前日有交易数据</td><td>导出数据已保存</td></tr>
+</table>
+
+<hr>
+
+<!-- ════════════════ 2. CLASS DIAGRAM ════════════════ -->
+<h2 id="s2">2. 类图建模</h2>
+<h3>2.1 领域模型类图</h3>
+
+<div class="diagram-card">
+<pre class="mermaid">
+classDiagram
+    direction TB
+
+    class User {
+        +int id
+        +str username
+        +str role
+        +str name
+        +str phone
+    }
+
+    class Route {
+        +int id
+        +str name
+        +str description
+        +bool is_active
+        +Decimal adult_price
+        +Decimal child_price
+        +JSON discount_info
+        +bool price_published
+        +datetime created_at
+        +datetime updated_at
+    }
+
+    class PriceHistory {
+        +int id
+        +Decimal adult_price
+        +Decimal child_price
+        +JSON discount_info
+        +datetime published_at
+        +datetime changed_at
+    }
+
+    class TourGroup {
+        +int id
+        +str code
+        +date departure_date
+        +date application_deadline
+        +int max_capacity
+        +Decimal adult_price
+        +Decimal child_price
+        +JSON discount_info
+        +str status
+        +datetime created_at
+        +datetime updated_at
+    }
+
+    class Application {
+        +int id
+        +str name
+        +str gender
+        +date birth_date
+        +str phone
+        +str address
+        +str email
+        +int adult_count
+        +int child_count
+        +Decimal total_price
+        +Decimal deposit_ratio
+        +Decimal deposit_amount
+        +bool deposit_paid
+        +datetime deposit_paid_at
+        +str status
+        +datetime created_at
+    }
+
+    class Participant {
+        +int id
+        +str name
+        +str gender
+        +date birth_date
+        +str phone
+        +bool is_applicant
+        +str status
+    }
+
+    class Cancellation {
+        +int id
+        +str type
+        +Decimal total_paid
+        +Decimal fee_rate
+        +Decimal fee_amount
+        +Decimal refund_amount
+        +datetime cancelled_at
+    }
+
+    class BalanceNotice {
+        +int id
+        +str notice_code
+        +Decimal balance_amount
+        +date due_date
+        +datetime generated_at
+        +datetime printed_at
+        +bool is_paid
+        +datetime paid_at
+    }
+
+    class FinancialExport {
+        +int id
+        +date export_date
+        +JSON data
+        +datetime created_at
+    }
+
+    Route "1" --> "*" PriceHistory : 价格变更
+    Route "1" --> "*" TourGroup : 属于
+    TourGroup "1" --> "*" Application : 包含
+    Application "1" --> "*" Participant : 拥有
+    Application "1" --> "*" Cancellation : 产生
+    Application "1" --> "*" BalanceNotice : 生成
+    User "1" --> "*" Application : 录入
+    User "1" --> "*" Cancellation : 操作
+    User "1" --> "*" BalanceNotice : 打印
+    Cancellation "0..1" --> "1" Participant : 涉及
+</pre>
+</div>
+
+<h3>2.2 类职责说明</h3>
+
+<table>
+<tr><th>类</th><th>职责</th><th>关键约束</th></tr>
+<tr><td>User</td><td>系统用户认证与角色管理</td><td>role ∈ {receptionist, collector, accountant, route_manager}</td></tr>
+<tr><td>Route</td><td>旅游路线的定义与定价</td><td>价格公开后不可直接修改</td></tr>
+<tr><td>PriceHistory</td><td>价格变更的完整审计轨迹</td><td>每次公开操作生成一条记录</td></tr>
+<tr><td>TourGroup</td><td>具体出发日期的旅游团</td><td>code 唯一</td></tr>
+<tr><td>Application</td><td>游客的旅游申请</td><td>状态机驱动生命周期</td></tr>
+<tr><td>Participant</td><td>申请的每个参加者</td><td>责任人取消时需指定新责任人</td></tr>
+<tr><td>Cancellation</td><td>取消操作的完整记录</td><td>手续费按距出发天数阶梯计算</td></tr>
+<tr><td>BalanceNotice</td><td>尾款催缴单</td><td>自动生成，打印/支付独立追踪</td></tr>
+<tr><td>FinancialExport</td><td>每日财务数据快照</td><td>JSON 格式，包含订金和余额明细</td></tr>
+</table>
+
+<hr>
+
+<!-- ════════════════ 3. STATE DIAGRAMS ════════════════ -->
+<h2 id="s3">3. 状态图建模</h2>
+
+<h3>3.1 旅游申请 (Application) 状态机</h3>
+<div class="diagram-card">
+<pre class="mermaid">
+stateDiagram-v2
+    [*] --> 待录入参加者 : 提交申请
+
+    state 待录入参加者 {
+        [*] --> 等待录入
+        等待录入 --> 可完成 : 全部参加者录入完毕
+        --
+        录入参加者 : 在线录入参加者信息
+        支付订金 : 前台标记订金已付
+    }
+
+    待录入参加者 --> 已完成 : 确认完成
+    待录入参加者 --> 已取消 : 全单取消
+    已完成 --> 已取消 : 全单取消
+
+    已取消 --> [*]
+    已完成 --> [*]
+</pre>
+</div>
+
+<h3>3.2 旅游团 (TourGroup) 状态机</h3>
+<div class="diagram-card">
+<pre class="mermaid">
+stateDiagram-v2
+    [*] --> 开放报名 : 创建旅游团
+
+    开放报名 --> 名额已满 : 报名人数 ≥ 上限
+    开放报名 --> 已出发 : 到达出发日期
+    开放报名 --> 已取消 : 路线管理员取消
+
+    名额已满 --> 已出发 : 到达出发日期
+    名额已满 --> 已取消 : 路线管理员取消
+
+    已出发 --> [*]
+    已取消 --> [*]
+</pre>
+</div>
+
+<h3>3.3 参加者 (Participant) 状态机</h3>
+<div class="diagram-card">
+<pre class="mermaid">
+stateDiagram-v2
+    [*] --> 有效 : 录入参加者
+    有效 --> 已取消 : 参加者取消
+    已取消 --> [*]
+</pre>
+</div>
+
+<h3>3.4 交款单 (BalanceNotice) 状态机</h3>
+<div class="diagram-card">
+<pre class="mermaid">
+stateDiagram-v2
+    [*] --> 未打印 : 系统生成
+    未打印 --> 已打印 : 催款员打印
+    已打印 --> 已支付 : 余额到账
+    未打印 --> 已支付 : 余额到账(跳过打印)
+    已支付 --> [*]
+</pre>
+</div>
+
+<hr>
+
+<!-- ════════════════ 4. SEQUENCE DIAGRAMS ════════════════ -->
+<h2 id="s4">4. 顺序图建模</h2>
+
+<h3>4.1 游客在线提交申请</h3>
+<div class="diagram-card">
+<pre class="mermaid">
+sequenceDiagram
+    actor T as 游客
+    participant P as 前端 Portal
+    participant API as 后端 API
+    participant DB as 数据库
+
+    T->>P: 浏览旅游团
+    P->>API: GET /api/portal/tour-groups/
+    API->>DB: 查询 status=open 的旅游团
+    DB-->>API: TourGroup列表
+    API-->>P: 返回旅游团数据
+    P-->>T: 展示旅游团卡片
+
+    T->>P: 选择旅游团
+    P->>API: GET /api/portal/tour-groups/:id/
+    API-->>P: 旅游团详情
+
+    T->>P: 填写申请表单并提交
+    P->>API: POST /api/portal/applications/
+    API->>API: 校验截止日期
+    API->>API: 校验剩余名额
+    API->>DB: 计算总价与订金
+    API->>DB: INSERT Application
+    API->>DB: INSERT Participant(责任人)
+    DB-->>API: 创建成功
+    API-->>P: 返回申请ID和费用信息
+    P-->>T: 展示申请成功
+</pre>
+</div>
+
+<h3>4.2 前台办理取消（参加者取消）</h3>
+<div class="diagram-card">
+<pre class="mermaid">
+sequenceDiagram
+    actor R as 前台接待
+    participant UI as 前端 Admin
+    participant API as 后端 API
+    participant DB as 数据库
+
+    R->>UI: 输入申请ID
+    UI->>API: GET /api/applications/:id/
+    API->>DB: 查询申请+参加者
+    DB-->>API: Application + Participants
+    API-->>UI: 申请详情
+
+    R->>UI: 选择参加者取消
+    UI->>API: POST /api/cancellations/
+    API->>API: 校验权限(前台接待)
+    API->>API: 校验申请状态
+
+    alt 取消的是责任人
+        API->>API: 校验新责任人已指定
+        API->>DB: 原责任人 is_applicant=False
+        API->>DB: 新责任人 is_applicant=True
+    end
+
+    API->>API: 计算已支付总额
+    API->>API: 计算手续费率
+    API->>API: 计算手续费与退款
+
+    API->>DB: UPDATE Participant status=cancelled
+    API->>DB: INSERT Cancellation
+    DB-->>API: 创建成功
+    API-->>UI: 返回取消记录
+    UI-->>R: 展示取消结果
+</pre>
+</div>
+
+<h3>4.3 催款员生成并处理交款单</h3>
+<div class="diagram-card">
+<pre class="mermaid">
+sequenceDiagram
+    actor C as 催款员工
+    participant UI as 前端 Admin
+    participant API as 后端 API
+    participant DB as 数据库
+
+    C->>UI: 点击生成交款单
+    UI->>API: POST /api/balance-notices/generate/
+    API->>API: 校验权限(催款员工)
+
+    API->>DB: 查询昨日已完成且未生成的申请
+    DB-->>API: Application列表
+
+    loop 每个待催款申请
+        API->>API: 计算余额 = 总价 - 已付订金
+        alt 余额 > 0
+            API->>API: 生成交款单编号
+            API->>DB: INSERT BalanceNotice
+        end
+    end
+
+    API-->>UI: 返回生成数量
+
+    C->>UI: 浏览交款单列表
+    UI->>API: GET /api/balance-notices/
+    API-->>UI: 交款单列表
+
+    C->>UI: 点击打印
+    UI->>API: POST /api/balance-notices/:id/print/
+    API->>DB: UPDATE printed_at, printed_by
+    API-->>UI: 标记已打印
+
+    C->>UI: 点击记录到账
+    UI->>API: POST /api/balance-notices/:id/pay/
+    API->>DB: UPDATE is_paid=True
+    API-->>UI: 余额支付已记录
+</pre>
+</div>
+
+<h3>4.4 路线管理公开价格</h3>
+<div class="diagram-card">
+<pre class="mermaid">
+sequenceDiagram
+    actor RM as 路线管理
+    participant UI as 前端 Admin
+    participant API as 后端 API
+    participant DB as 数据库
+
+    RM->>UI: 编辑路线价格
+    UI->>API: PUT /api/routes/:id/
+    API->>DB: UPDATE Route
+    API-->>UI: 路线已更新
+
+    RM->>UI: 点击公开价格
+    UI->>API: POST /api/routes/:id/publish-price/
+    API->>DB: INSERT PriceHistory
+    API->>DB: UPDATE Route.price_published=True
+    API-->>UI: 价格已公开
+</pre>
+</div>
+
+<hr>
+
+<!-- ════════════════ 5. ACTIVITY DIAGRAMS ════════════════ -->
+<h2 id="s5">5. 活动图建模</h2>
+
+<h3>5.1 旅游申请全流程</h3>
+<div class="diagram-card">
+<pre class="mermaid">
+flowchart TD
+    Start([开始]) --> Browse[浏览开放旅游团]
+    Browse --> Select[选择旅游团]
+    Select --> FillForm[填写申请表单]
+    FillForm --> ValidDate{未超截止日期?}
+    ValidDate -->|否| Fail1[提示: 已超过申请截止日期]
+    ValidDate -->|是| ValidCap{有名额?}
+    ValidCap -->|否| Fail2[提示: 名额不足]
+    ValidCap -->|是| CalcPrice[计算团费与订金]
+    CalcPrice --> CreateApp[创建申请<br/>状态: 待录入参加者]
+    CreateApp --> CreateParticipant[创建责任人参加者]
+    CreateParticipant --> PayDeposit{支付订金?}
+    PayDeposit -->|是| MarkPaid[标记订金已付]
+    PayDeposit -->|否| WaitPay[等待支付]
+    MarkPaid --> EnterParticipants[录入其余参加者]
+    WaitPay --> EnterParticipants
+
+    EnterParticipants --> AllEntered{全部参加者已录入?}
+    AllEntered -->|否| ContinueEnter[继续录入]
+    ContinueEnter --> AllEntered
+    AllEntered -->|是| Complete[完成申请<br/>状态: 已完成]
+
+    Complete --> GenNotice[系统生成交款单]
+    GenNotice --> PayBalance{支付余额?}
+    PayBalance -->|是| MarkBalPaid[标记余额已付]
+    PayBalance -->|否| WaitBal[等待支付]
+    MarkBalPaid --> End([结束])
+    WaitBal --> End
+    Fail1 --> End
+    Fail2 --> End
+</pre>
+</div>
+
+<h3>5.2 取消手续费计算流程</h3>
+<div class="diagram-card">
+<pre class="mermaid">
+flowchart TD
+    CancelStart([取消请求]) --> CheckType{取消类型?}
+    CheckType -->|参加者取消| SelectParticipant[选择参加者]
+    SelectParticipant --> CheckApplicant{是责任人?}
+    CheckApplicant -->|是| SelectNew[指定新责任人]
+    SelectNew --> ValidateNew{新责任人有效?}
+    ValidateNew -->|否| Error1[提示: 新责任人无效]
+    ValidateNew -->|是| TransferRole[转移责任人角色]
+    CheckApplicant -->|否| CalcFee
+    TransferRole --> CalcFee
+
+    CheckType -->|全单取消| CalcFee
+
+    CalcFee[计算手续费] --> CalcDays{days = 出发日期 - 今天}
+    CalcDays -->|&gt;30天| Rate0[手续费率 0%]
+    CalcDays -->|10-30天| Rate20[手续费率 20%]
+    CalcDays -->|1-10天| Rate50[手续费率 50%]
+    CalcDays -->|&lt;1天| Rate100[手续费率 100%]
+
+    Rate0 --> CalcRefund[退款 = 已支付 - 手续费]
+    Rate20 --> CalcRefund
+    Rate50 --> CalcRefund
+    Rate100 --> CalcRefund
+
+    CalcRefund --> CreateCancel[创建取消记录]
+    CreateCancel --> UpdateStatus[更新参加者/申请状态]
+    UpdateStatus --> CancelEnd([结束])
+</pre>
+</div>
+
+<hr>
+
+<!-- ════════════════ 6. ARCHITECTURE ════════════════ -->
+<h2 id="s6">6. 部署与架构</h2>
+<h3>6.1 系统架构概览</h3>
+
+<div class="diagram-card">
+<pre class="mermaid">
+graph TB
+    subgraph 前端层
+        AdminUI[Vue3 后台管理 / Element Plus]
+        PortalUI[Vue3 游客门户 / Element Plus]
+    end
+
+    subgraph API层
+        DRF[Django REST Framework]
+        Auth[Session Auth]
+        Permission[角色权限控制]
+    end
+
+    subgraph 业务层
+        Accounts[用户管理]
+        Routes[路线管理]
+        Tours[旅游团管理]
+        Apps[申请管理]
+        Docs[单据管理]
+        Cancel[取消管理]
+        Finance[财务管理]
+    end
+
+    subgraph 数据层
+        SQLite[(SQLite)]
+    end
+
+    AdminUI --> DRF
+    PortalUI --> DRF
+    DRF --> Auth
+    DRF --> Permission
+    DRF --> Accounts
+    DRF --> Routes
+    DRF --> Tours
+    DRF --> Apps
+    DRF --> Docs
+    DRF --> Cancel
+    DRF --> Finance
+    Accounts --> SQLite
+    Routes --> SQLite
+    Tours --> SQLite
+    Apps --> SQLite
+    Docs --> SQLite
+    Cancel --> SQLite
+    Finance --> SQLite
+</pre>
+</div>
+
+<hr>
+
+<!-- ════════════════ 7. DATA DICTIONARY ════════════════ -->
+<h2 id="s7">7. 数据字典摘要</h2>
+
+<table>
+<tr><th>实体</th><th>核心字段</th><th>状态字段</th><th>金额字段</th></tr>
+<tr><td>User</td><td>username, role, name, phone</td><td>—</td><td>—</td></tr>
+<tr><td>Route</td><td>name, is_active, price_published</td><td>is_active</td><td>adult_price, child_price</td></tr>
+<tr><td>TourGroup</td><td>code, departure_date, max_capacity</td><td>status (open/full/departed/cancelled)</td><td>adult_price, child_price</td></tr>
+<tr><td>Application</td><td>name, adult_count, child_count</td><td>status (pending/completed/cancelled)</td><td>total_price, deposit_amount</td></tr>
+<tr><td>Participant</td><td>name, is_applicant</td><td>status (active/cancelled)</td><td>—</td></tr>
+<tr><td>Cancellation</td><td>type</td><td>—</td><td>total_paid, fee_rate, fee_amount, refund_amount</td></tr>
+<tr><td>BalanceNotice</td><td>notice_code, due_date</td><td>is_paid</td><td>balance_amount</td></tr>
+<tr><td>FinancialExport</td><td>export_date</td><td>—</td><td>data (JSON)</td></tr>
+</table>
+
+<hr>
+
+<!-- ════════════════ 8. BUSINESS RULES ════════════════ -->
+<h2 id="s8">8. 关键业务规则</h2>
+
+<table>
+<tr><th>规则</th><th>描述</th></tr>
+<tr><td><strong>订金比例</strong></td><td>距出发日 ≥60天: 10%; 30-60天: 20%; &lt;30天: 100%</td></tr>
+<tr><td><strong>取消手续费</strong></td><td>距出发日 &gt;30天: 0%; 10-30天: 20%; 1-10天: 50%; &lt;1天: 100%</td></tr>
+<tr><td><strong>责任人转移</strong></td><td>取消责任人参加者时，必须指定另一活跃参加者为新责任人</td></tr>
+<tr><td><strong>名额校验</strong></td><td>报名时累加所有非取消申请的人数，不得超过 max_capacity</td></tr>
+<tr><td><strong>价格保护</strong></td><td>价格公开后不可修改，通过 PriceHistory 追踪变更</td></tr>
+<tr><td><strong>交款单生成</strong></td><td>仅针对前日变为"已完成"的申请；余额=总价-已付订金；余额≤0则跳过</td></tr>
+<tr><td><strong>财务导出</strong></td><td>每日快照：包含前日的订金支付 + 余额到账记录</td></tr>
+</table>
+
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'neutral',
+    themeVariables: {
+      primaryColor: '#f0e8e0',
+      primaryBorderColor: '#c46244',
+      primaryTextColor: '#2c2418',
+      lineColor: '#8a7a6a',
+      secondaryColor: '#f5f2ed',
+      tertiaryColor: '#faf8f5',
+    },
+    flowchart: { useMaxWidth: true, htmlLabels: true },
+    sequence: { useMaxWidth: true },
+  });
+
+  // After Mermaid renders, inject zoom controls into each diagram card
+  mermaid.run().then(() => {
+    document.querySelectorAll('.diagram-card').forEach(card => {
+      // Add zoom bar
+      const bar = document.createElement('div');
+      bar.className = 'zoom-bar';
+      bar.innerHTML = '<button title="放大">＋</button><button title="缩小">－</button><button title="重置">↺</button><button title="全屏">⛶</button>';
+      card.insertBefore(bar, card.firstChild);
+
+      // Add exit fullscreen button
+      const exitBtn = document.createElement('button');
+      exitBtn.className = 'fs-exit';
+      exitBtn.textContent = '✕ 退出全屏';
+      card.appendChild(exitBtn);
+
+      const svg = card.querySelector('svg');
+      if (!svg) return;
+
+      let scale = 1;
+      const minScale = 0.3;
+      const maxScale = 3;
+      const step = 0.2;
+
+      function applyScale() {
+        svg.style.transform = `scale(${scale})`;
+        svg.style.transformOrigin = 'top center';
+      }
+
+      bar.children[0].addEventListener('click', () => {
+        scale = Math.min(maxScale, scale + step);
+        applyScale();
+      });
+      bar.children[1].addEventListener('click', () => {
+        scale = Math.max(minScale, scale - step);
+        applyScale();
+      });
+      bar.children[2].addEventListener('click', () => {
+        scale = 1;
+        applyScale();
+      });
+      bar.children[3].addEventListener('click', () => {
+        card.classList.toggle('fullscreen');
+        if (!card.classList.contains('fullscreen')) {
+          scale = 1;
+          applyScale();
+        }
+      });
+      exitBtn.addEventListener('click', () => {
+        card.classList.remove('fullscreen');
+        scale = 1;
+        applyScale();
+      });
+
+      // Click on SVG in fullscreen to exit
+      svg.addEventListener('click', (e) => {
+        if (card.classList.contains('fullscreen')) {
+          card.classList.remove('fullscreen');
+          scale = 1;
+          applyScale();
+        }
+      });
+
+      // Mouse wheel zoom
+      card.addEventListener('wheel', (e) => {
+        if (card.classList.contains('fullscreen') || e.ctrlKey) {
+          e.preventDefault();
+          scale = e.deltaY < 0
+            ? Math.min(maxScale, scale + step)
+            : Math.max(minScale, scale - step);
+          applyScale();
+        }
+      }, { passive: false });
+
+      // Click to toggle zoom in normal mode
+      if (!card.classList.contains('fullscreen')) {
+        svg.style.cursor = 'zoom-in';
+        svg.addEventListener('dblclick', () => {
+          card.classList.add('fullscreen');
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>
